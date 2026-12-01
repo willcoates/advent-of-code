@@ -12,7 +12,8 @@ common shared-properties
     ghc-options:      -Wall
     default-language: GHC2024
     build-depends:
-        base ^>=4.20.2.0
+        base ^>=4.20.2.0,
+        containers ^>=0.8.1
 
 library
     import:           shared-properties
@@ -20,7 +21,7 @@ library
     exposed-modules:
         Y2026.Day01
 
-executable 2026day01
+executable Y2026Day01
     import:           shared-properties
     main-is:          Main.hs
     hs-source-dirs:   app/Y2026/Day01

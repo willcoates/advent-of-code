@@ -5,9 +5,52 @@ import Y2026.Day01
 
 spec :: Spec
 spec = do
-    describe "greet" $ do
-        it "says greetings to Haskell" $ do
-            greet "Haskell" `shouldBe` "Greetings Haskell!"
+    describe "part1" $ do
+        it "returns 186276 when given the sample input" $ do
+            part1 sampleInput `shouldBe` 186276
         
-        it "says greetings to Nix" $ do
-            greet "Nix" `shouldBe` "Greetings Nix!"
+        it "returns multiple when given just 3 ids" $ do
+            let input = unlines
+                    [ "1"
+                    , "2"
+                    , "3"
+                    ]
+            part1 input `shouldBe` 6   
+
+        it "includes most common 3 ids when given multiple" $ do
+            let input = unlines
+                    [ "2"
+                    , "5"
+                    , "2"
+                    , "4"
+                    , "5"
+                    , "4"
+                    , "6"
+                    ]
+            part1 input `shouldBe` 40
+
+sampleInput :: String
+sampleInput =
+    unlines
+    [ "57"
+    , "57"
+    , "55"
+    , "57"
+    , "76"
+    , "78"
+    , "57"
+    , "45"
+    , "43"
+    , "78"
+    , "43"
+    , "76"
+    , "43"
+    , "78"
+    , "57"
+    , "45"
+    , "57"
+    , "76"
+    , "43"
+    , "43"
+    , "76"
+    ]
