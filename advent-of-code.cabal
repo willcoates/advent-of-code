@@ -1,0 +1,40 @@
+cabal-version:      3.0
+name:               advent-of-code
+version:            0.1.0.0
+license:            MIT
+license-file:       LICENSE
+author:             William Coates
+maintainer:         will.t.coates@gmail.com
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+
+common shared-properties
+    ghc-options:      -Wall
+    default-language: GHC2024
+    build-depends:
+        base ^>=4.20.2.0
+
+library
+    import:           shared-properties
+    hs-source-dirs:   src
+    exposed-modules:
+        Y2026.Day01
+
+executable 2026day01
+    import:           shared-properties
+    main-is:          Main.hs
+    hs-source-dirs:   app/Y2026/Day01
+    build-depends:    advent-of-code
+
+test-suite spec
+    import:           shared-properties
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    other-modules:
+        Y2026.Day01Spec
+    build-depends:
+        advent-of-code,
+        hspec ^>=2.11.18,
+        HUnit ^>=1.6.2.0
+    build-tool-depends: hspec-discover:hspec-discover
+    hs-source-dirs:   test
