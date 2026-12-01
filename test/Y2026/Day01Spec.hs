@@ -6,6 +6,7 @@ import Y2026.Day01
 spec :: Spec
 spec = do
     describe "part1" $ do
+        let part1 = fst . solve
         it "returns 186276 when given the sample input" $ do
             part1 sampleInput `shouldBe` 186276
         
@@ -30,6 +31,7 @@ spec = do
             part1 input `shouldBe` 40
 
     describe "part2" $ do
+        let part2 = snd . solve
         it "returns 193050 when given the sample input" $ do
             part2 sampleInput `shouldBe` 193050
         

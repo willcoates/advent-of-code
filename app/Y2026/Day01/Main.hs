@@ -10,8 +10,7 @@ main = do
     case args of
         [filePath] -> do
             contents <- readFile filePath
-            let part1Result = part1 contents
-            let part2Result = part2 contents
-            print part1Result
-            print part2Result
+            let (part1, part2) = solve contents
+            print part1
+            print part2
         _ -> die "Arguments: <file-path>"

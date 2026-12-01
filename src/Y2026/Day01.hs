@@ -1,4 +1,4 @@
-module Y2026.Day01 (part1, part2) where 
+module Y2026.Day01 (solve) where 
 
 import Data.List (sortOn)
 import Data.Ord (Down(..))
@@ -10,17 +10,12 @@ countEntries = foldl' countEntries' Map.empty
 countEntries' :: Ord a => Map.Map a Int -> a -> Map.Map a Int
 countEntries' counts entry = Map.insertWith (+) entry 1 counts
 
-solve :: Ord a => ((Int, Int) -> a) -> String -> Int
-solve comparer input =
+solve :: String -> (Int, Int)
+solve input =
     let
         ids = read <$> lines input
         countedIds = countEntries ids
-        topValues = map fst $ take 3 $ sortOn comparer $ Map.toList countedIds
+        leastCommonValues = map fst $ take 3 $ sortOn snd $ Map.toList countedIds
+        mostCommonValues = map fst $ take 3 $ sortOn (Down . snd) $ Map.toList countedIds
     in
-        product topValues
-
-part1 :: String -> Int
-part1 = solve (Down . snd)
-
-part2 :: String -> Int
-part2 = solve snd
+        (product mostCommonValues, product leastCommonValues)
