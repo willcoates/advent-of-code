@@ -1,4 +1,4 @@
-module Y2026.Day01 (part1) where 
+module Y2026.Day01 (part1, part2) where 
 
 import Data.List (sortOn)
 import Data.Ord (Down(..))
@@ -15,4 +15,11 @@ part1 input = do
     let ids = read <$> lines input
     let countedIds = countEntries ids
     let topValues = map fst $ take 3 $ sortOn (Down . snd) $ Map.toList countedIds
+    product topValues
+
+part2 :: String -> Int
+part2 input = do
+    let ids = read <$> lines input
+    let countedIds = countEntries ids
+    let topValues = map fst $ take 3 $ sortOn (snd) $ Map.toList countedIds
     product topValues
