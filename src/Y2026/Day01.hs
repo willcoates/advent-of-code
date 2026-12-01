@@ -10,12 +10,13 @@ countEntries = foldl' countEntries' Map.empty
 countEntries' :: Ord a => Map.Map a Int -> a -> Map.Map a Int
 countEntries' counts entry = Map.insertWith (+) entry 1 counts
 
+top3By :: (Ord a) => ((Int, Int) -> a) -> [(Int, Int)] -> [Int]
+top3By orderer = map fst . take 3 . sortOn orderer
+
 solve :: String -> (Int, Int)
 solve input =
-    let
-        ids = read <$> lines input
-        countedIds = countEntries ids
-        leastCommonValues = map fst $ take 3 $ sortOn snd $ Map.toList countedIds
-        mostCommonValues = map fst $ take 3 $ sortOn (Down . snd) $ Map.toList countedIds
-    in
-        (product mostCommonValues, product leastCommonValues)
+    let ids = read <$> lines input
+        entries = Map.toList $ countEntries ids
+        mostCommonValues = top3By (Down . snd) entries
+        leastCommonValues = top3By snd entries
+    in (product mostCommonValues, product leastCommonValues)
